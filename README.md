@@ -53,6 +53,7 @@ Usage
 Options
   --path         Path to migration files  (default ./migrations)
   --projectId    Target firebase project
+  --databaseId   Target Firestore database, (default) when omitted
   --dryrun       Simulates changes
   --forceWait    Forces waiting for migrations that do not strictly manage async calls
   --require      Requires a module before executing
@@ -62,6 +63,7 @@ Examples
   $ fireway migrate
   $ fireway migrate --path=./my-migrations
   $ fireway migrate --projectId=my-staging-id
+  $ fireway migrate --projectId=my-staging-id --databaseId=my-database
   $ fireway migrate --dryrun
   $ fireway migrate --forceWait
   $ fireway --require="ts-node/register" migrate
