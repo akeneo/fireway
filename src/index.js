@@ -201,7 +201,7 @@ async function trackAsync({log, file, forceWait}, fn) {
 }
 trackAsync[dontTrack] = true;
 
-async function migrate({app, path: dir, projectId, dryrun, debug = false, require: req, forceWait = false} = {}) {
+async function migrate({app, path: dir, projectId, databaseId, dryrun, debug = false, require: req, forceWait = false} = {}) {
 	if (req) {
 		try {
 			require(req);
@@ -335,7 +335,9 @@ async function migrate({app, path: dir, projectId, dryrun, debug = false, requir
 	}
 	const clientOpts = authClient ? {projectId, authClient} : {projectId};
 	const secretManager = new SecretManagerServiceClient(clientOpts);
-	const firestore = new Firestore(clientOpts);
+	// databaseId selects a named Firestore database; omitted, the client uses (default).
+	const firestore = new Firestore(databaseId ? {...clientOpts, databaseId} : clientOpts);
+	databaseId && log(`Using Firestore database ${databaseId}`);
 
 	const elasticsearchClient = await getElasticsearchClient(projectId, secretManager);
 
